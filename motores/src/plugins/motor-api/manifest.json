@@ -1,0 +1,10 @@
+{
+  "id": "motor-api",
+  "name": "Motor API",
+  "version": "1.0.0",
+  "coreVersion": "compatible",
+  "nodesRecognized": [],
+  "eventsEmitted": [],
+  "eventsSubscribed": [],
+  "note": "Este archivo es informativo, para herramientas externas de discovery/documentación. El PluginRegistry actual de GEOSYNCH CORE NO lee manifest.json desde disco en runtime: el manifiesto que realmente rige es el objeto `manifest` embebido en MotorApi.ts (propiedad `manifest` exigida por la interfaz MotorPlugin). Este JSON debe mantenerse sincronizado manualmente con ese objeto hasta que exista un mecanismo real de Plugin Discovery basado en archivos."
+}
