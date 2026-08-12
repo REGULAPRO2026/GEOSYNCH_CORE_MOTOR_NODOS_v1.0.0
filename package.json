@@ -5,17 +5,19 @@
   "private": true,
   "main": "dist/server.js",
   "scripts": {
-    "build": "tsc",
-    "start": "ts-node src/server.ts",
-    "validate": "ts-node test/validate-backbone.ts",
-    "validate:hash-chain": "ts-node test/validate-hash-chain.ts",
-    "validate:node-location": "ts-node test/validate-node-location.ts",
-    "validate:optimistic-concurrency": "ts-node test/validate-optimistic-concurrency.ts",
-    "validate:motor-api": "ts-node motores/test/validate-motor-api.ts",
-    "db:up": "docker compose up -d",
-    "db:down": "docker compose down",
-    "validate:motor-nodos": "ts-node test/validate-motor-nodos.ts"
-  },
+  "build": "tsc",
+  "start": "ts-node src/server.ts",
+  "validate": "ts-node test/validate-backbone.ts",
+  "validate:hash-chain": "ts-node test/validate-hash-chain.ts",
+  "validate:node-location": "ts-node test/validate-node-location.ts",
+  "validate:optimistic-concurrency": "ts-node test/validate-optimistic-concurrency.ts",
+  "validate:motor-api": "ts-node motores/test/validate-motor-api.ts",
+  "validate:motor-mapa": "ts-node motores/test/validate-motor-mapa.ts",
+  "db:up": "docker compose up -d",
+  "db:down": "docker compose down",
+  "validate:motor-nodos": "ts-node test/validate-motor-nodos.ts",
+  "validate:nodos-mapa-bridge": "ts-node test/validate-nodos-mapa-bridge.ts"
+},
   "dependencies": {
     "pg": "^8.13.0"
   },

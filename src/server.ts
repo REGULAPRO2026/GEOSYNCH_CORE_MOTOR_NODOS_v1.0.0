@@ -21,6 +21,8 @@ import { MotorApi } from '../motores/src/plugins/motor-api';
 
 import { startMapServer } from './http/map-server';
 import { startApiServer } from './http/api-server';
+import { startDeclareNodeServer } from './http/declare-node-server';
+import { CoreContext } from './domain/types';
 
 /**
  * ÚNICA raíz de composición del sistema.
@@ -126,6 +128,19 @@ const apiServer = options.startHttp
   ? startApiServer(motorApi)
   : null;
 
+// Puente de composición Nodos → Mapa. No es un Motor: no se registra
+// mediante runtime.registerMotor(...). Es un adaptador HTTP fino que,
+// tras un declareNode() exitoso con location, emite LOCATION_CREATED
+// usando el contexto técnico del composition root ('composition-bridge').
+// Misma condición que los demás adaptadores HTTP: las pruebas del Core
+// con bootstrap({ startHttp: false }) no deben levantar este servidor.
+const bridgeContext: CoreContext =
+  pluginRegistry['buildContextFor']('composition-bridge');
+
+const declareNodeServer = options.startHttp
+  ? startDeclareNodeServer(motorNodosService, bridgeContext)
+  : null;
+
 return {
   pool,
   eventBus,
@@ -136,6 +151,7 @@ return {
   motorNodosService,
   mapServer,
   apiServer,
+  declareNodeServer,
 };
 }
 
